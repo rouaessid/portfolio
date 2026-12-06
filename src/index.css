@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-slate-300 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-white;
+  }
+  ::selection {
+    background: rgba(79, 124, 255, 0.35);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border border-ink-500 bg-ink-800 px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-volt hover:text-white;
+  }
+  .btn-primary {
+    @apply border-volt bg-volt text-white hover:bg-[#3f69e6];
+  }
+  .chip {
+    @apply inline-block rounded border border-ink-500 px-2 py-0.5 font-mono text-[11px] text-slate-300;
+  }
+}
+
+/* Architecture diagram connectors: animated dashed lines between stages */
+.stage {
+  position: relative;
+}
+.stage:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -1.75rem;
+  width: 1px;
+  height: 1.5rem;
+  background: repeating-linear-gradient(180deg, var(--accent, #4f7cff) 0 4px, transparent 4px 8px);
+  background-size: 1px 8px;
+  animation: flow-y 0.9s linear infinite;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stage:not(:last-child)::after {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .stage:not(:last-child)::after {
+    left: auto;
+    bottom: auto;
+    right: -1.75rem;
+    top: 50%;
+    width: 1.5rem;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--accent, #4f7cff) 0 4px, transparent 4px 8px);
+    background-size: 8px 1px;
+    animation: flow-x 0.9s linear infinite;
+  }
+}
+@keyframes flow-x {
+  to {
+    background-position: 8px 0;
+  }
+}
+@keyframes flow-y {
+  to {
+    background-position: 0 8px;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.blink {
+  animation: blink 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
